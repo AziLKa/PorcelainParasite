@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 1fb8c0af790f9ab48bc4a301c0fdb3cf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - audioSource: {instanceID: 0}
+  - SadSound: {fileID: 8300000, guid: 9ef89e6c2d94e9e4f8bb059e1934de4d, type: 3}
+  - SearchingDogSound: {fileID: 8300000, guid: 7482aa2a805cd7f4180aba149b8cec14, type: 3}
+  - VoiceOfTheDog: {fileID: 8300000, guid: 47a58a736a333fd40bc165558d33059d, type: 3}
+  - player: {instanceID: 0}
+  - agent: {instanceID: 0}
+  - itemHoldPoint: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

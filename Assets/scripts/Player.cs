@@ -17,6 +17,7 @@ namespace Movement
         private float currentFallSpeed = 0f;
 
 
+
         private Rigidbody rb;
         private bool isClimbing = false;
         private bool isGrounded;
@@ -57,7 +58,7 @@ namespace Movement
                 transform.rotation = Quaternion.Lerp(transform.rotation, rotation, rotationSpeed * Time.deltaTime);
             }
 
-            rb.velocity = moveInput * speed;
+            rb.velocity = moveInput.normalized * speed;
 
             // 👉 Лазание по пробелу
             if (Input.GetKeyDown(KeyCode.Space) && nearbyClimbPoint != null)

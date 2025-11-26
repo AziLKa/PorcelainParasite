@@ -8,13 +8,11 @@ namespace Movement
     {
         [SerializeField] private float speed; // for inspector
         [SerializeField] private float rotationSpeed; //Скорость поворота
-        [SerializeField] private float customGravity = -40f; //Гравитация
         private ClimbPointScript nearbyClimbPoint;
         [SerializeField] private LayerMask groundLayer; //Слой земли
         [SerializeField] private float groundCheckDistance = 0.2f; //Расстояние до земли
-        [SerializeField] private float fallAcceleration = 30f; //Ускорение падения
-        [SerializeField] private float maxFallSpeed = 50f;     //Ограничение максимальной скорости падения
-        private float currentFallSpeed = 0f;
+        [SerializeField] private GameObject UIInventoryPanel; // Ссылка на Canvas в инспекторе
+
 
 
 
@@ -22,50 +20,63 @@ namespace Movement
         private bool isClimbing = false;
         private bool isGrounded;
 
+        private void Awake()
+        {
+            // Сохраняем объект игрока между сценами
+            DontDestroyOnLoad(gameObject);
+            rb = GetComponent<Rigidbody>();
+        }
+
         private void Start()
         {
             rb = GetComponent<Rigidbody>();
         }
-        
+
         private void FixedUpdate()
         {
-            if (!isGrounded && !isClimbing) // только в воздухе
-            {
-                currentFallSpeed += fallAcceleration * Time.fixedDeltaTime;
-                currentFallSpeed = Mathf.Min(currentFallSpeed, maxFallSpeed); // ограничим максимум
+            // Проверка на землю (можно оставить в Update, но для стабильности лучше тут тоже)
+            isGrounded = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundLayer);
 
-                rb.velocity += Vector3.down * currentFallSpeed * Time.fixedDeltaTime;
-            }
-            else
+            // Берём ввод
+            Vector3 moveInput = new Vector3(-Input.GetAxis("Vertical"), 0, Input.GetAxis("Horizontal"));
+            Vector3 moveDir = moveInput.normalized;
+
+            // Если есть движение
+            if (moveDir != Vector3.zero)
             {
-                currentFallSpeed = 0f; // сбрасываем при приземлении
+                // Поворот через MoveRotation
+                Quaternion targetRotation = Quaternion.LookRotation(moveDir, Vector3.up);
+                rb.MoveRotation(Quaternion.Lerp(
+                    rb.rotation,
+                    targetRotation,
+                    rotationSpeed * Time.fixedDeltaTime
+                ));
+
+                // Движение через MovePosition
+                Vector3 targetPosition = rb.position + moveDir * speed * Time.fixedDeltaTime;
+                rb.MovePosition(targetPosition);
             }
         }
 
         private void Update()
         {
-            if (isClimbing)
-                return;
-
-            isGrounded = Physics.Raycast(transform.position, Vector3.down, groundCheckDistance, groundLayer);
-            Vector3 moveInput = new Vector3(-Input.GetAxis("Vertical"), 0, Input.GetAxis("Horizontal"));
-
-            if (moveInput.magnitude > 0.1f)
-            {
-                Quaternion rotation = Quaternion.LookRotation(moveInput);
-                rotation.x = 0;
-                rotation.z = 0;
-                transform.rotation = Quaternion.Lerp(transform.rotation, rotation, rotationSpeed * Time.deltaTime);
-            }
-
-            rb.velocity = moveInput.normalized * speed;
+            if (isClimbing) return;
 
             // 👉 Лазание по пробелу
             if (Input.GetKeyDown(KeyCode.Space) && nearbyClimbPoint != null)
             {
                 StartCoroutine(ClimbToPoint(nearbyClimbPoint.climbTarget.position));
             }
+
+
+
+            if (Input.GetKeyDown(KeyCode.Backspace))
+            {
+                Application.Quit(); // Завершает приложение в рантайме
+                Debug.Log("Игра закрыта");
+            }
         }
+
 
         private void OnTriggerEnter(Collider other)
         {

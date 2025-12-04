@@ -12,7 +12,7 @@ public class StartUp : MonoBehaviour
 
     IEnumerator startingGame()
     {
-        yield return new WaitForSeconds(4);
+        yield return new WaitForSeconds(2);
         SceneManager.LoadScene("DiplomaExe");
     }
 }

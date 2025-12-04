@@ -26,7 +26,7 @@ public class DogController : MonoBehaviour
     private GameObject heldItem = null;
     private DogCommand currentCommand = DogCommand.None;
     private bool isBusy = false;
-    private bool cancelCommand = false; // флаг отмены команды
+    public bool cancelCommand = false; // флаг отмены команды
 
     void Update()
     {

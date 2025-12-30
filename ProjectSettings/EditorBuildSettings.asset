@@ -5,16 +5,19 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/StartUp.unity
     guid: fe1b28f07184565498f5a05131313619
-  - enabled: 1
+  - enabled: 0
     path: Assets/DiplomaExe.unity
     guid: 60d63aa2e23f17b4db279c4de2db285a
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Forest.unity
     guid: c034da14d89d1f2408fa03445f696a72
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestScene.unity
     guid: c6973011d7246d745be7a4c0aafe807e
+  - enabled: 1
+    path: Assets/Scenes/PrologueApartment.unity
+    guid: 73f51d836480f0f4b88fc2193dfd6472
   m_configObjects: {}

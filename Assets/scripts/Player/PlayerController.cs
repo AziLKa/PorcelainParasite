@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
@@ -14,6 +13,8 @@ public class PlayerController : MonoBehaviour
     public float gravity = -9.81f; // стандартная гравитация, но позже можно поменять
     public float jumpHeight = 1.5f; // высота прыжка
     private float verticalVelocity;
+    [SerializeField] private GameObject UIInventoryPanel; // Ссылка на Canvas в инспекторе
+    
 
     [Header("Input Actions")]
     [SerializeField] private InputActionAsset PlayerControls;
@@ -23,6 +24,12 @@ public class PlayerController : MonoBehaviour
     private InputAction jumpAction;
     private Vector2 moveInput;
     private Vector2 lookInput;
+
+    void Start()
+    {
+        Debug.Log("AudioListener.pause = " + AudioListener.pause);
+        Debug.Log("Listener volume = " + AudioListener.volume);
+    }
 
     void Awake()
     {

@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Boy
   typingSounds:
-  - {fileID: 8300000, guid: 453103fb6baba2744865ff67d464ab77, type: 3}
-  - {fileID: 8300000, guid: c272eb69e45e7594283ebb8061aa9205, type: 3}
-  - {fileID: 8300000, guid: 71d3fbb292324904fb89400c63a2f0e8, type: 3}
+  - {fileID: 8300000, guid: f3681aa2bbbef914c9002132149663f3, type: 3}
+  - {fileID: 8300000, guid: 7bb12a42b1e99244a9377275cd1b028f, type: 3}
+  - {fileID: 8300000, guid: b2c54e73654e4954db34b54a09cd7273, type: 3}
   minPitch: 0.95
   maxPitch: 1.05
   minDelayBetweenSounds: 0.03
